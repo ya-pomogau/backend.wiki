@@ -1,0 +1,1 @@
+[Правила работы с Git](https://github.com/ya-pomogau/backend/wiki/Git_rules)
