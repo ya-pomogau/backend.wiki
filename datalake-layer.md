@@ -15,7 +15,7 @@
 
 ## Общие подходы
 
-Работа с базой данных Mongo ведётся с помощью [ODM Mongoose](https://mongoosejs.com], сопряжение с [Nest.js](https://docs.nestjs.com/techniques/mongodb) обеспечивается пакетом [@nestjs/mongoose](https://www.npmjs.com/package/@nestjs/mongoose)
+Работа с базой данных Mongo ведётся с помощью [ODM Mongoose](https://mongoosejs.com), сопряжение с [Nest.js](https://docs.nestjs.com/techniques/mongodb) обеспечивается пакетом [@nestjs/mongoose](https://www.npmjs.com/package/@nestjs/mongoose)
 
 Для каждой сущности создаются схема и модель документа (а для сущности `Chat` - ещё и схема субдокумента `Message`), в сервисе переопределяются **все** стандартные CRUD-операции, [предоставляемые  Мангустом](https://mongoosejs.com/docs/models.html). Потоки, представления, агрегации и т.п. реализовывать не надо :)
 
