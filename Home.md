@@ -6,7 +6,7 @@
 * features - слой бизнес-логики проекта
 * api - слой обслуживания потребностей фронтенда проекта.
 
-[Правила работы с Git](./Git_rules.md)
+[Правила работы с Git](https://github.com/ya-pomogau/backend/wiki/Git_rules)
 
 
 
