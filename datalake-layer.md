@@ -20,13 +20,25 @@
 Для каждой сущности создаются схема и модель документа (а для сущности `Chat` - ещё и схема субдокумента `Message`), в сервисе переопределяются **все** стандартные CRUD-операции, [предоставляемые  Мангустом](https://mongoosejs.com/docs/models.html). Потоки, представления, агрегации и т.п. реализовывать не надо :)
 
 Все методы сервиса возвращают `Promise<POJO>` (POJO - обычный объект Javascript), **не** Mongoose Query и т.п.
-Для этого необходимо применять метод запроса Мангуста `.toObject()` в конце каждого вызова:
+Для этого необходимо применять методы запроса Мангуста `.lean()`, `.exec()` и `.toObject()` в конце каждого вызова в одном и следующих сочетаний:
 
 ```ts
 async crudOp(args) {
-  return Promise.resolve(SomethingModel.crudOp(args).toObject()));
+  // Вернёт POJO (Plain Old Javascript Object) **без виртуальных полей**
+  return Promise.resolve(SomethingModel.crudOp(args).lean().exec())));
 }
+
+async crudOp2(args) {
+  // Вернёт POJO (Plain Old Javascript Object) **c виртуальными полями**
+  return Promise.resolve(SomethingModel.crudOp2(args).exec().toObject())));
+}
+
 ```
+
+Разница между этими двумя подходами заключается в том, что в первом случае метод запроса Мангуста `.lean()` установит в `true` [одноимённое свойство запроса](https://mongoosejs.com/docs/api/query.html#Query.prototype.lean()), в результате чего при исполнении запроса (с помощью [метода запроса `.exec`](https://mongoosejs.com/docs/api/query.html#Query.prototype.exec())) вернётся не [`Mongoose.Document`](https://mongoosejs.com/docs/api/document.html), а POJO. Но в этом случае "отсекаются" все связанные именно с возможностями `Mongoose.Document`: virtuals (getters,setters) и т.д.
+Во втором же случае **сначала** будет выполнен запрос, и вернётся `Mongoose.Document`, и только *потом* он будет преобразован к POJO с помощью метода [`.toObject()`](https://mongoosejs.com/docs/api/document.html#Document.prototype.toObject()).
+
+Таким образом, первый подход является более производительным, но связан с потерей всех дополнительных возможностей, когда второй метод работает потенциально чуть дольше, но позволяет сохранить больше информации. Выбор подхода зависит от наличия виртуальных свойств в модели.
 
 Все возвращаемые объекты передачи данных типизируются.
 Типы для DTO именуются по схеме `<Data-content>DataDTO` в CamelCase (например `CategoryDataDTO`, `TasksDataDTO` и т.п.), типизация хранится в соответствующих файлах в `src/common/types`.
