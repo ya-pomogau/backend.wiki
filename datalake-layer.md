@@ -31,6 +31,8 @@ async crudOp(args) {
 Все возвращаемые объекты передачи данных типизируются.
 Типы для DTO именуются по схеме `<Data-content>DataDTO` в CamelCase (например `CategoryDataDTO`, `TasksDataDTO` и т.п.), типизация хранится в соответствующих файлах в `src/common/types`.
 
+Готовые модули размещаются в `src/datalake`. Модули этого слоя *не предполагают* наличия контроллера/гейтвея.
+
 ## Схема модели данных приложения
 
 ![Модель данных приложения](https://kspshnik.com/pub/img/Database_model-V2.drawio.png)
