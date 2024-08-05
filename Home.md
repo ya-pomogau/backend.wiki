@@ -45,7 +45,7 @@ password: `0987654321`
 
 ![image](https://github.com/user-attachments/assets/2eb1b8c3-6641-4d3e-8802-c22a4ad4ea2e)
 
-### Залогиниться за Волантёра / Реципиента
+### Залогиниться за Волонтёра / Реципиента
 
 Роут `/profile`
 
