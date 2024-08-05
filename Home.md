@@ -7,7 +7,7 @@
 * features - слой бизнес-логики проекта
 * api - слой обслуживания потребностей фронтенда проекта.
 
-## Тестовые юзеры
+## Test users
 
 [ya-pomogau-db.users.json](https://github.com/user-attachments/files/16496151/ya-pomogau-db.users.json)
 
